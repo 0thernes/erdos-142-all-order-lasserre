@@ -10,12 +10,11 @@ project:
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
-      orcid: "0009-0006-8168-9648"
   responsible_maintainers:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
-      orcid: "0009-0006-8168-9648"
   license: "Apache-2.0"
+  orcid: "0009-0006-8168-9648"
 
 classification:
   arxiv:
@@ -45,7 +44,6 @@ sources:
     authors:
       - name: "Alexander Stephen Donahue"
         github: "0thernes"
-        orcid: "0009-0006-8168-9648"
     id: "https://doi.org/10.5281/zenodo.25226665"
     type: "original-proof"
     relationship: "other"
