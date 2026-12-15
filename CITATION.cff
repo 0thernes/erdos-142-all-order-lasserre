@@ -10,6 +10,7 @@ authors:
     affiliation: "Independent Researcher, Spokane, Washington, USA"
     email: "0_0@0thernes.art"
 version: "1.0.0"
+doi: "10.5281/zenodo.25226665"
 date-released: "2026-12-15"
 license:
   - "Apache-2.0"

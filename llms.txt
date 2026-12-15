@@ -5,6 +5,8 @@
 - Repository: https://github.com/0thernes/erdos-142-all-order-lasserre
 - Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, Independent Researcher, Spokane, Washington, USA)
 - Status: Preprint / formal artifact (not peer reviewed). Erdos Problem #142 remains OPEN.
+- Zenodo DOI: https://doi.org/10.5281/zenodo.25226665 (Concept: https://doi.org/10.5281/zenodo.25226664)
+- Live CI: https://github.com/0thernes/erdos-142-all-order-lasserre/actions/runs/49482664734
 - Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib)
 - Verification: 6/6 independent Lean kernels + 2/2 live negative tamper tests + zero-float Python verifier (`verify_all_order_lasserre.py`)
 

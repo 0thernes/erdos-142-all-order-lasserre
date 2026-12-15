@@ -16,6 +16,14 @@
 - **Independent Exact-Rational Python Oracle**: `verify_all_order_lasserre.py` PASS (zero floats, rank 46/46 exact $LDL^\top$ on $\mathbb{F}_3^2$).
 - **AMS-LaTeX White Paper**: [`paper/AllOrderLasserre_Erdos142.pdf`](./paper/AllOrderLasserre_Erdos142.pdf) (7 pages, 0 Tectonic warnings) + tested clean arXiv bundle [`paper/arxiv_AllOrderLasserre_Erdos142.tar.gz`](./paper/arxiv_AllOrderLasserre_Erdos142.tar.gz).
 
+
+## Persistent Identifiers & Live CI
+- **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25226665`](https://doi.org/10.5281/zenodo.25226665) (Concept DOI: [`10.5281/zenodo.25226664`](https://doi.org/10.5281/zenodo.25226664))
+- **ORCID Synced:** [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) (auto-synced via DataCite)
+- **GitHub Release (`v1.0.0`):** [`releases/tag/v1.0.0`](https://github.com/0thernes/erdos-142-all-order-lasserre/releases/tag/v1.0.0)
+- **Live Ubuntu CI Run:** [`actions/runs/49482664734`](https://github.com/0thernes/erdos-142-all-order-lasserre/actions/runs/49482664734) (PASS)
+- **Software Heritage:** `swh:1:snp:251b2d986422d89f25126d527b4ad0b50df733e4`
+
 ## Quickstart
 ```powershell
 lake build
