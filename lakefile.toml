@@ -1,6 +1,6 @@
 name = "AllOrderLasserre"
 version = "1.0.0"
-defaultTargets = ["AllOrderLasserre", "Challenge", "Solution", "AdversarialTests", "VerifyAxioms"]
+defaultTargets = ["AllOrderLasserre", "Challenge", "Solution", "PalomarSolution", "AdversarialTests", "VerifyAxioms"]
 
 [[lean_lib]]
 name = "AllOrderLasserre"
@@ -10,6 +10,12 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "PalomarSolution"
 
 [[lean_lib]]
 name = "AdversarialTests"

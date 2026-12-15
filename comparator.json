@@ -1,29 +1,17 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
-  "adversarial_module": "AdversarialTests",
-  "verify_axioms_module": "VerifyAxioms",
-  "toolchain": "leanprover/lean4:v4.35.0",
-  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
-  "enable_lean_warning_as_error": true,
-  "enable_leanchecker": true,
-  "enable_leanchecker_paranoid": true,
-  "enable_con_leche": true,
-  "enable_con_ron": true,
-  "enable_nanoda": true,
-  "enable_lean4lean": true,
-  "require_negative_tamper_failure": true,
-  "theorems": [
-    "AllOrderLasserreSolution.solve_1_group_all_order",
-    "AllOrderLasserreSolution.solve_2_interval_all_order",
-    "AllOrderLasserreSolution.solve_3_capset_all_order",
-    "AllOrderLasserreSolution.solve_4_localizing_all_order",
-    "AllOrderLasserreSolution.solve_5_sharpened_constants",
-    "AllOrderLasserreAdversarial.adv_semantics_hasKAP",
-    "AllOrderLasserreAdversarial.adv_all_ones_rejected_on_3ap",
-    "AllOrderLasserreAdversarial.adv_zero_functional_rejected",
-    "AllOrderLasserreAdversarial.nonvac_interval_r1_k3_N3",
-    "AllOrderLasserreAdversarial.nonvac_higher_orders_and_boundary_N0",
-    "AllOrderLasserreAdversarial.nonvac_capset_F3sq_and_localizing"
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "AllOrderLasserre.Palomar.group_all_order",
+    "AllOrderLasserre.Palomar.interval_all_order",
+    "AllOrderLasserre.Palomar.capset_all_order",
+    "AllOrderLasserre.Palomar.localizing_all_order",
+    "AllOrderLasserre.Palomar.sharpened_constants"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
   ]
 }
