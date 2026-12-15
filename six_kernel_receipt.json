@@ -1,0 +1,169 @@
+{
+  "project": "01_Unconditional_AllOrder_Lasserre_Lean4",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "theorems_count": 11,
+  "theorems": [
+    "AllOrderLasserreSolution.solve_1_group_all_order",
+    "AllOrderLasserreSolution.solve_2_interval_all_order",
+    "AllOrderLasserreSolution.solve_3_capset_all_order",
+    "AllOrderLasserreSolution.solve_4_localizing_all_order",
+    "AllOrderLasserreSolution.solve_5_sharpened_constants",
+    "AllOrderLasserreAdversarial.adv_semantics_hasKAP",
+    "AllOrderLasserreAdversarial.adv_all_ones_rejected_on_3ap",
+    "AllOrderLasserreAdversarial.adv_zero_functional_rejected",
+    "AllOrderLasserreAdversarial.nonvac_interval_r1_k3_N3",
+    "AllOrderLasserreAdversarial.nonvac_higher_orders_and_boundary_N0",
+    "AllOrderLasserreAdversarial.nonvac_capset_F3sq_and_localizing"
+  ],
+  "static_hygiene": {
+    "files_scanned": 15,
+    "findings": 0,
+    "status": "PASS"
+  },
+  "kernel_1_lean": {
+    "exit": 0,
+    "warning_as_error": true,
+    "lake_build_s": 0.22,
+    "verify_axioms_s": 0.73,
+    "declarations_audited": 16,
+    "axioms": {
+      "AllOrderLasserre.lasserre_group_all_order_unconditional": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserre.lasserre_interval_all_order_unconditional": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserre.lasserre_capset_all_order_unconditional": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserre.lasserre_localizing_all_order_unconditional": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserre.sharpened_constants_certified": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreSolution.solve_1_group_all_order": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreSolution.solve_2_interval_all_order": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreSolution.solve_3_capset_all_order": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreSolution.solve_4_localizing_all_order": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreSolution.solve_5_sharpened_constants": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreAdversarial.adv_semantics_hasKAP": [],
+      "AllOrderLasserreAdversarial.adv_all_ones_rejected_on_3ap": [
+        "propext",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreAdversarial.adv_zero_functional_rejected": [
+        "propext",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreAdversarial.nonvac_interval_r1_k3_N3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreAdversarial.nonvac_higher_orders_and_boundary_N0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AllOrderLasserreAdversarial.nonvac_capset_F3sq_and_localizing": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "kernel_2_leanchecker": {
+    "Challenge": {
+      "exit": 0,
+      "time_s": 0.94
+    },
+    "Solution": {
+      "exit": 0,
+      "time_s": 1.09
+    },
+    "AdversarialTests": {
+      "exit": 0,
+      "time_s": 1.77
+    }
+  },
+  "kernel_3_leanchecker_paranoid": {
+    "Challenge": {
+      "exit": 0,
+      "time_s": 1.2
+    },
+    "Solution": {
+      "exit": 0,
+      "time_s": 1.14
+    },
+    "AdversarialTests": {
+      "exit": 0,
+      "time_s": 1.09
+    }
+  },
+  "leanexport": {
+    "exit": 0,
+    "bytes": 74294574,
+    "targets": 11,
+    "time_s": 3.66
+  },
+  "kernel_4_con_leche": {
+    "exit": 0,
+    "time_s": 3.07,
+    "detail": "con-leche: accepted 7324 declarations (--verified)"
+  },
+  "kernel_5_con_ron": {
+    "exit": 0,
+    "time_s": 2.46,
+    "detail": "con-ron: accepted 7324 declarations (--verified)"
+  },
+  "kernel_6_nanoda": {
+    "exit": 0,
+    "time_s": 10.31,
+    "detail": "Checked 7738 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+  },
+  "negative_tamper_tests": {
+    "false_theorem_lean_rejected": {
+      "exit": 1,
+      "time_s": 1.38,
+      "status": "PASS_REJECTED"
+    },
+    "custom_axiom_nanoda_rejected": {
+      "exit": 1,
+      "time_s": 0.02,
+      "detail": "Error: export file declares unpermitted axiom \"bogus_tamper_axiom\" |  | run with `-h` or `--help` for help",
+      "status": "PASS_REJECTED"
+    }
+  },
+  "overall_status": "ALL_KERNELS_AND_NEGATIVE_TAMPERS_PASSED"
+}

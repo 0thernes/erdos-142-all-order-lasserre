@@ -1,0 +1,29 @@
+{
+  "title": "Unconditional All-Order Lasserre / Sum-of-Squares Linear Barrier for Erdos Problem #142 and Cap Sets",
+  "upload_type": "software",
+  "description": "Zero-Mathlib Lean 4.35.0 six-kernel verified proof of the unconditional all-order Lasserre/SoS linear barrier on F_q^n, H_k(N), cap sets F_3^n, and localizing 3-AP edge inequalities with >10^61x sharpened constants at r=3. Preprint and machine-checked Lean 4.35.0 (zero-Mathlib) formalization by Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648; Independent Researcher, Spokane, Washington, USA). Not peer reviewed; Erdos Problem #142 remains open. Dual-licensed: Apache-2.0 (Lean proofs, Python verifiers, manifests) and CC-BY-4.0 (manuscripts, PDFs, documentation).",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Erdos Problem 142",
+    "Lasserre hierarchy",
+    "Sum-of-Squares",
+    "cap sets",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/erdos-142-all-order-lasserre",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0.0"
+}

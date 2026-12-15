@@ -1,0 +1,22 @@
+name: Informational Verification CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lean4-and-oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build zero-Mathlib Lean 4.35.0 formalization
+        run: lake build
+      - name: Audit axioms with warnings as errors
+        run: lake env lean -DwarningAsError=true VerifyAxioms.lean
+      - name: Run independent exact-rational Python oracle
+        run: python3 verify_all_order_lasserre.py

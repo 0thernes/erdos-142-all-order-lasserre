@@ -1,0 +1,13 @@
+=== 6-INDEPENDENT-KERNEL LEAN 4.35.0 AUDIT RECEIPT: 01_Unconditional_AllOrder_Lasserre_Lean4 ===
+Toolchain: leanprover/lean4:v4.35.0 (ZERO Mathlib, Lean 4 Core only)
+Static Hygiene Scan: PASS (15 .lean files, 0 forbidden tokens)
+Kernel 1 (lean -DwarningAsError=true VerifyAxioms.lean): PASS (16 decls strictly in ['Classical.choice', 'Quot.sound', 'propext'])
+Kernel 2 (leanchecker Challenge/Solution/AdversarialTests): PASS (0.94s / 1.09s / 1.77s)
+Kernel 3 (leanchecker-paranoid Challenge/Solution/AdversarialTests): PASS (1.2s / 1.14s / 1.09s)
+Export (leanexport AdversarialTests -- 11 targets): PASS (74,294,574 bytes in 3.66s)
+Kernel 4 (con-leche --verified): PASS (3.07s) con-leche: accepted 7324 declarations (--verified)
+Kernel 5 (con-ron --verified): PASS (2.46s) con-ron: accepted 7324 declarations (--verified)
+Kernel 6 (nanoda_bin unpermitted_axiom_hard_error=true): PASS (10.31s) Checked 7738 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+Negative Tamper #1 (false theorem via lean): REJECTED cleanly (exit=1)
+Negative Tamper #2 (custom axiom via nanoda_bin): REJECTED cleanly (exit=1)
+OVERALL RESULT: PASS (ALL INDEPENDENT KERNELS + NEGATIVE TAMPER TESTS VERIFIED)

@@ -1,0 +1,58 @@
+# Build Standard for LLMs v1.2.0 — Project Manifest
+standard: "1.2.0"
+name: "01_Unconditional_AllOrder_Lasserre_Lean4"
+description: "Zero-Mathlib Lean 4.35.0 six-kernel verified proof of the unconditional all-order Lasserre/SoS linear barrier on F_q^n, H_k(N), cap sets F_3^n, and localizing 3-AP edge inequalities with >10^61x sharpened constants at r=3."
+owner: "0thernes"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+affiliation: "Independent Researcher, Spokane, Washington, USA"
+year: "2026"
+project_type: research
+stack: [lean4, python, latex]
+dual_license:
+  code_and_proofs: "Apache-2.0"
+  manuscripts_and_docs: "CC-BY-4.0"
+flags:
+  public: true
+  package: false
+  visual: false
+  ui: false
+  native: false
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+verification:
+  lean_toolchain: "leanprover/lean4:v4.35.0"
+  mathlib_dependency: false
+  lean_files: 15
+  independent_kernels_passed: 6
+  live_negative_tampers_passed: 2
+  exact_rational_python_oracle: true
+items:
+  A01: {status: done}
+  A03: {status: done}
+  A06: {status: done}
+  A09: {status: done}
+  A12: {status: done}
+  A22: {status: done}
+  A32: {status: done}
+  B01: {status: done}
+  B02: {status: done}
+  B03: {status: done}
+  B04: {status: done}
+  B05: {status: done}
+  B06: {status: done}
+  B12: {status: done}
+  B17: {status: done}
+  B18: {status: done}
+  B22: {status: done}
+  B24: {status: done}
+  B26: {status: done}

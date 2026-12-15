@@ -1,0 +1,462 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array,placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+
+\title[Unconditional All-Order Lasserre Barrier for Erd\H{o}s \#142]{%
+  Unconditional All-Order Lasserre / Sum-of-Squares Linear Barrier for
+  Erd\H{o}s Problem \#142 and Cap Sets}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25, 90C22; Secondary 05D10, 68V15, 68Q17}
+\keywords{Erd\H{o}s Problem \#142, Szemer\'edi's theorem, cap sets,
+  Lasserre hierarchy, Sum-of-Squares, Fourier pseudodistributions,
+  Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a
+subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression; the problem
+remains open. We prove an unconditional, all-order convex-optimization barrier showing that
+for \emph{every} fixed hierarchy degree $r \ge 1$, the order-$r$ Lasserre / Sum-of-Squares
+(SoS) relaxation of the $k$-AP-free independent-set polytope cannot even establish the
+qualitative density decay $r_k(N) = o(N)$, let alone approach the Kelley--Meka or Behrend
+bounds. More precisely, for every order $r \ge 1$, every odd prime $q \ge 3$, every dimension
+$n$, and every injective vertex set $V \subseteq \F_q^n$, we construct an explicit rational
+nonnegative order-$r$ Lasserre feasible witness $(D,\mu)$ whose linear objective satisfies
+$\sum_{v \in V} \mu(\{v\}) = D \cdot c_{\mathrm{sharp}}(r) \cdot |V|$ with
+$c_{\mathrm{sharp}}(r) > 0$. By prime-embedding $\{0,\dots,N-1\} \hookrightarrow \F_q$, the
+same linear barrier holds unconditionally on the literal Erd\H{o}s \#142 interval hypergraph
+$H_k(N)$ for all $k \ge 3, N \in \N$, on the cap-set hypergraph $\F_3^n$ for all $n \in \N$,
+and even under full order-$r$ localizing 3-AP edge inequalities
+$L((2 - X_a - X_b - X_c)g^2) \ge 0$ (with density $c_{\mathrm{sharp}}(r+2)$).
+
+Replacing the exponential crossing-set basis of prior unformalized constructions by a
+projected-subspace kernel pool of cardinality $A_{\mathrm{sharp}}(r) = (2r+1)^r S_r$ (independent
+of the crossing-equation count $U_r$) together with rank-$(2r-1)$ Whitney non-broken-circuit
+truncation and exact $s!$ cancellation sharpens the certified density constant by more than
+$10^{21}\times$ at $r=1$ ($c_{\mathrm{sharp}}(1) = 9/64$), more than $10^{36}\times$ at $r=2$
+($c_{\mathrm{sharp}}(2) > 10^{-26}$), and more than $10^{61}\times$ at $r=3$
+($c_{\mathrm{sharp}}(3) > 10^{-48}$). Every theorem is formalized from scratch in Lean 4.35.0
+with \emph{zero Mathlib dependency} (15 modules, zero \texttt{sorry}, zero custom axioms) and
+audited across six independent typecheckers (\texttt{lean -DwarningAsError=true},
+\texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified},
+\texttt{con-ron --verified}, and \texttt{nanoda\_bin}) plus live negative tamper tests and an
+independent zero-float exact-rational Python oracle.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Status.} Preprint (not peer reviewed). Erd\H{o}s Problem \#142 remains open.
+Repository and verification artifacts: \url{https://github.com/0thernes}.
+
+\section{Introduction}
+
+Let $r_k(N)$ denote the maximum cardinality of a subset $A \subseteq \{1,\dots,N\}$ containing
+no nontrivial $k$-term arithmetic progression ($k$-AP). Erd\H{o}s Problem \#142~\cite{ErdosProblems142}
+asks for an asymptotic formula for $r_k(N)$ ($k \ge 3$). Despite landmark breakthroughs---from
+Roth's $O(N/\log\log N)$ bound~\cite{Roth1953}, Szemer\'edi's theorem~\cite{Szemeredi1975}, and
+Behrend's lower bound $r_3(N) \ge N \exp(-c\sqrt{\log N})$~\cite{Behrend1946} to the
+Kelley--Meka upper bound $r_3(N) \le N \exp(-c(\log N)^{1/12})$~\cite{KelleyMeka2023} and the
+Ellenberg--Gijswijt exponential cap-set upper bound $r_3(\F_3^n) \le 2.756^n$~\cite{EllenbergGijswijt2017}---the
+problem remains open, with a wide exponential gap between known upper and lower bounds.
+
+A natural computational question is whether modern semidefinite programming hierarchies---specifically
+the Lasserre / Sum-of-Squares (SoS) hierarchy~\cite{Lasserre2001,Parrilo2003}---can produce
+sublinear upper bounds on $r_k(N)$ or cap sets $r_3(\F_3^n)$ at any fixed relaxation degree $r$.
+Low-order linear-programming and Lov\'asz-$\vartheta$ integrality gaps have long been known,
+and an unformalized manuscript sketch (\texttt{FourierLasserre.tex}) outlined a Fourier-weighted
+pseudomoment construction showing an $\Omega_r(N)$ gap for arbitrary $r \ge 1$, albeit with
+doubly pessimistic constants ($c_{\mathrm{base}}(2) \approx 10^{-61.38}$,
+$c_{\mathrm{base}}(3) \approx 10^{-108.60}$) and no machine-checked proof.
+
+\subsection{Contributions}
+This paper delivers both a sharper mathematical construction and the first complete,
+zero-Mathlib, multi-kernel machine-checked proof of the unconditional all-order Lasserre barrier
+for Erd\H{o}s Problem \#142 and cap sets:
+\begin{enumerate}
+  \item \textbf{Unconditional All-Order Group Barrier (Theorem~\ref{thm:group}).} For every
+    $r \ge 1$, every odd prime $q \ge 3$, every $n \in \N$, and every injective list
+    $V \subseteq \F_q^n$, there exists a nonnegative rational order-$r$ Lasserre feasible
+    pseudomoment functional $(D,\mu)$ with exact linear objective
+    $\sum_{v\in V} \mu(\{v\}) = D \cdot c_{\mathrm{sharp}}(r) \cdot |V|$.
+  \item \textbf{Literal Interval and Cap-Set Barriers (Corollaries~\ref{cor:interval}
+    and~\ref{cor:capset}).} Via Bertrand's postulate, embedding $\{0,\dots,N-1\} \hookrightarrow \F_q$
+    yields the unconditional linear barrier $\mathrm{Las}_r(H_k(N)) \ge c_{\mathrm{sharp}}(r)\,N$ for
+    all $r \ge 1, k \ge 3, N \in \N$; instantiating $V = \F_3^n$ yields
+    $\mathrm{Las}_r(\F_3^n) \ge c_{\mathrm{sharp}}(r)\,3^n$ for all $r \ge 1, n \in \N$,
+    exhibiting an exponential integrality gap against Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017}.
+  \item \textbf{Localizing Edge-Constraint Barrier (Theorem~\ref{thm:localizing}).} Even after
+    strengthening the relaxation with every order-$r$ localizing 3-AP edge PSD inequality
+    $L((2 - X_a - X_b - X_c)g^2) \ge 0$ for all $a < b < c < N$ with $a+c=2b$, the linear
+    barrier persists with certified density $c_{\mathrm{sharp}}(r+2) > 0$.
+  \item \textbf{Projected-Subspace Sharpening (Theorem~\ref{thm:constants}).} Decoupling the
+    Fourier kernel pool from the crossing-equation count $U_r$ via a projected-subspace basis
+    $P_r = r + 3\binom{r}{2}$, $S_r = 1 + \sum_{d=0}^{r-1}\binom{P_r}{d}$,
+    $A_{\mathrm{sharp}}(r) = (2r+1)^r S_r$, together with rank-$(2r-1)$ Whitney
+    non-broken-circuit (NBC) truncation and exact $s!$ factorial cancellation, improves the
+    certified density constant by $>10^{21}\times$ at $r=1$ ($c_{\mathrm{sharp}}(1) = 9/64$),
+    $>10^{36}\times$ at $r=2$, and $>10^{61}\times$ at $r=3$.
+  \item \textbf{Zero-Mathlib Six-Kernel Verification.} All 5 master theorems and 6 adversarial /
+    non-vacuity tests are formalized in 15 self-contained Lean 4.35.0 modules (constructing
+    Cauchy-complete $\R$, real trigonometry, primitive roots of unity, and finite-field Fourier
+    orthogonality from Lean \texttt{Std} alone) and pass six independent Lean kernels plus live
+    negative tamper tests and an exact-rational Python oracle.
+\end{enumerate}
+
+\section{Formal Lasserre Model and Pseudomoment Semantics}
+
+We formulate the order-$r$ Lasserre relaxation directly over exact integer-scaled rational
+pseudomoments $(D,\mu)$ with $D \in \N_{>0}$ and $\mu : \mathcal{P}_{\le 2r}(V) \to \Z$,
+eliminating all floating-point or approximation ambiguity.
+
+\begin{definition}[Order-$r$ Nonnegative Lasserre Feasibility]
+Let $V$ be a finite vertex set indexed by $\{0,\dots,|V|-1\}$, let $\mathcal{S}_r$ denote the
+list of strictly sorted subsets of $\{0,\dots,|V|-1\}$ of cardinality at most $r$, and let
+$\mathcal{E}$ be the family of forbidden $k$-APs (either in $\F_q^n$ for $k=3$, i.e.\ distinct
+triples $(i,j,\ell)$ with $v_i + v_\ell \equiv 2 v_j \pmod q$, or in $\{0,\dots,N-1\}$ for
+arbitrary $k \ge 3$). A pair $(D,\mu)$ with $D > 0$ is \emph{nonnegative order-$r$ Lasserre
+feasible} (\texttt{FeasibleGroupLasserrePos} / \texttt{FeasibleLasserrePos}) if:
+\begin{enumerate}
+  \item \emph{Normalization:} $\mu(\emptyset) = D$.
+  \item \emph{Nonnegativity:} $\mu(S) \ge 0$ for every $S \in \mathcal{S}_{2r}$.
+  \item \emph{Progression vanishing:} $\mu(S) = 0$ whenever $S \in \mathcal{S}_{2r}$ contains
+    a forbidden progression $E \in \mathcal{E}$.
+  \item \emph{Positive semidefiniteness:} For every integer test vector $g : \mathcal{S}_r \to \Z$,
+    \begin{equation}\label{eq:psd}
+      \sum_{I \in \mathcal{S}_r} \sum_{J \in \mathcal{S}_r} g(I)\,g(J)\,\mu(I \cup J) \ge 0.
+    \end{equation}
+\end{enumerate}
+The linear objective is $\mathrm{Obj}(\mu) = \frac{1}{D}\sum_{v=0}^{|V|-1} \mu(\{v\})$.
+\end{definition}
+
+\begin{remark}[Stronger 3-AP Constraint Implies All $k$-APs]
+Every $k$-term arithmetic progression ($k \ge 3$) contains its first three elements as a 3-AP.
+Consequently, vanishing on all 3-APs automatically enforces vanishing on all $k$-APs for every
+$k \ge 3$, so any 3-AP-feasible witness on $\{0,\dots,N-1\}$ is simultaneously feasible for
+every $H_k(N)$ ($k \ge 3$).
+\end{remark}
+
+\section{The Fourier-Weighted Pseudomoment Construction and Proof}
+
+Fix an odd prime $q \ge 3$, dimension $n \in \N$, injective $V \subseteq \F_q^n$, and order
+$r \ge 1$. For any real frequency weight $f : \F_q^n \to \R_{\ge 0}$ and density parameter
+$p \in (0, 3/16]$, consider the 3-AP-filtered product pseudomoment
+\begin{equation}\label{eq:pseudo}
+  \tilde{\mu}_{p,f}(S) \;=\; \mathbf{1}_{\text{$S$ is 3-AP-free}} \prod_{v \in S} \bigl(p\,f(v)\bigr).
+\end{equation}
+For any test vector $g : \mathcal{S}_r \to \R$, decompose the Lasserre quadratic form
+\[
+  Q_{p,f}(g) \;=\; \sum_{I,J \in \mathcal{S}_r} g(I)\,g(J)\,\tilde{\mu}_{p,f}(I \cup J)
+\]
+into its \emph{diagonal/non-crossing} part and its \emph{crossing} error. Whenever $I \cup J$ contains
+a 3-AP while $I$ and $J$ are individually 3-AP-free (as enforced by restricting $g$ to
+3-AP-free indices), every offending 3-AP must strictly cross between $I \setminus J$ and
+$J \setminus I$. In particular, for $r = 1$ we have $|I \cup J| \le 2 < 3$, so no crossing
+3-AP can exist at all and $p = 3/16$ immediately yields $c_{\mathrm{sharp}}(1) = \frac{3}{4}\cdot\frac{3}{16} = \frac{9}{64}$.
+
+\subsection{Three-Line Frequency Domination Law}
+Choose a finite pool $\mathcal{K}$ of stochastic linear-profile kernels on $\F_q^n$ (each kernel
+$K_\alpha$ is a uniform average over an affine/linear subspace or shifted character family), and
+let $f(v)$ be a convex mixture weighted by a small perturbation $\varepsilon = \frac{1}{6r}$:
+\begin{equation}\label{eq:freq}
+  f(v) \;=\; \frac{3}{4} \;+\; \varepsilon \sum_{\alpha \in \mathcal{K}} w_\alpha \cos\!\Bigl(\frac{2\pi}{q}\langle \xi_\alpha, v\rangle\Bigr),
+\end{equation}
+normalized so that $\E_{\xi}[f(v)] = 3/4$ for every $v \in V$ and $f(v) \in [1/3, 4/3]$
+uniformly whenever $\sum_\alpha |w_\alpha| \le 2r$.
+
+\begin{lemma}[Exact Frequency Domination Law]\label{lem:dom}
+Let $\mathcal{K} = \{K_1,\dots,K_A\}$ be any finite pool of probability distributions over
+frequencies $\xi \in \F_q^n$ (formalized in \nolinkurl{FrequencyDomination.lean}), and define the mixture distribution
+$\Pi = \frac{1}{2A}\sum_{\alpha=1}^A K_\alpha + \frac{1}{2}\delta_{\mathrm{unif}}$. Then for
+every index $\alpha \in \{1,\dots,A\}$ and every nonnegative functional $\Phi(\xi) \ge 0$,
+\[
+  \E_{\xi \sim K_\alpha}[\Phi(\xi)] \;\le\; 2A \cdot \E_{\xi \sim \Pi}[\Phi(\xi)].
+\]
+\end{lemma}
+\begin{proof}
+Since every term in the convex combination defining $\Pi$ is nonnegative, dropping all terms
+other than $\frac{1}{2A}K_\alpha$ gives $\E_\Pi[\Phi] \ge \frac{1}{2A}\E_{K_\alpha}[\Phi]$.
+\end{proof}
+
+\subsection{Projected-Subspace Kernel Pool and Rank-\texorpdfstring{$(2r-1)$}{(2r-1)} Whitney Truncation}
+In prior unformalized sketches, each crossing configuration on $I \cup J$ generated a separate
+subspace constraint in $\mathcal{K}$, forcing the pool size $A$ to scale proportionally to
+the total crossing-equation count $U_r \sim (8r^3)^{2r}$. Our crucial structural improvement
+observes that the \emph{only} linear relations relevant to a panel $(H, X, Y)$ with
+$|H| = s$, $|X| = m$, $|Y| = \ell$, $s+m \le r$, $s+\ell \le r$ are the projections of 3-AP
+equations onto the $r$ variables on one side of the cut!
+
+\begin{lemma}[Projected-Subspace Pool Cardinality, \texttt{CrossingNBC.lean}]\label{lem:pool}
+For every $r \ge 2$, every projected linear relation on at most $r$ variables arising from
+3-AP crossing equations lies in the span of at most $P_r = r + 3\binom{r}{2}$ canonical
+generator equations (consisting of $r$ coordinate equations plus $3\binom{r}{2}$ pairwise
+3-AP midpoint/endpoint equations). Any independent subset of projected relations has rank at
+most $r-1$, so the total number of distinct projected subspaces is bounded by
+\begin{equation}\label{eq:pool}
+  S_r \;=\; 1 + \sum_{d=0}^{r-1}\binom{P_r}{d}, \qquad
+  A_{\mathrm{sharp}}(r) \;=\; (2r+1)^r \, S_r,
+\end{equation}
+completely independent of the crossing-equation count $U_r$.
+\end{lemma}
+
+Simultaneously, for any panel $(s,m,\ell)$, the number of distinct crossing 3-AP equations is
+bounded by
+\[
+  B_{\mathrm{sharp}}(r) \;=\; \max_{\substack{0 \le s < r \\ 1 \le m,\ell \le r-s}}
+    3\Bigl(\binom{s+m+\ell}{3} - \binom{s+m}{3} - \binom{s+\ell}{3} + \binom{s}{3}\Bigr)
+    \;=\; 3\Bigl(\binom{2r}{3} - 2\binom{r}{3}\Bigr).
+\]
+By Whitney's non-broken-circuit (NBC) inclusion-exclusion truncation over the rank-$(2r-1)$
+linear matroid of crossing equations on at most $2r$ vertices, every nonzero Möbius circuit
+contributes only subsets of size $1 \le t \le 2r-1$, cutting the crossing-sum count from
+$(B+1)^{2r}$ down to
+\begin{equation}\label{eq:whitney}
+  U_{\mathrm{sharp}}(r) \;=\; \sum_{t=1}^{2r-1}\binom{B_{\mathrm{sharp}}(r)}{t}.
+\end{equation}
+
+\subsection{Lagrange Overlap Decoupling, Exact \texorpdfstring{$s!$}{s!} Cancellation, and PSD Closure}
+To decouple the shared intersection $H = I \cap J$ (size $s$) from the disjoint sides $X, Y$
+(sizes $m, \ell \ge 1$), we apply Lagrange polynomial interpolation on the uniform $(r+1)$-point
+grid $t_j = \frac{1}{2} + \frac{j}{2r}$ ($0 \le j \le r$) to extract the monomial powers of
+$p$. In \texttt{LagrangeOverlap.lean}, we prove the closed-form quadratic coefficient bound
+\begin{equation}\label{eq:lagrange}
+  L_{\mathrm{sq}}(r) \;=\; (r+1)\binom{r}{\lfloor r/2\rfloor}^2 (2r)^{2r}
+    \sum_{k=0}^{r} \frac{1}{\bigl(k!\,(r-k)!\bigr)^2}.
+\end{equation}
+Extracting one crossing 3-AP relation eliminates a free vertex on one side of the cut, shifting
+its panel index from $(s,m)$ to $(s+1, m-1)$ and gaining a factor of $\sqrt{p}$. Applying
+Cauchy--Schwarz across the two sides cancels the $1/s!$ symmetry weight against $\sqrt{(s+1)!\,s!} = s!\sqrt{s+1}$
+and yields the exact per-panel weight
+\[
+  W_r(s,m,\ell) \;=\; \frac{1}{m!\,\ell!}\Bigl(\frac{4}{3}\Bigr)^{s+m+\ell} 4^s \cdot 2(s+1)\,(6r)^{m+\ell-1}.
+\]
+Setting
+\begin{equation}\label{eq:constants}
+  C_{\mathrm{sharp}}(r) \;=\; U_{\mathrm{sharp}}(r)\cdot 2A_{\mathrm{sharp}}(r)\cdot L_{\mathrm{sq}}(r)
+    \sum_{s=0}^{r-1}\sum_{m=1}^{r-s}\sum_{\ell=1}^{r-s} W_r(s,m,\ell),
+\end{equation}
+and $p_{\mathrm{sharp}}(r) = \frac{3}{16}$ for $r=1$ and $p_{\mathrm{sharp}}(r) = \frac{1}{4\,C_{\mathrm{sharp}}(r)^2}$
+for $r \ge 2$, the total crossing error satisfies
+$|E(g)| \le C_{\mathrm{sharp}}(r)\sqrt{p_{\mathrm{sharp}}(r)}\,Q_{\mathrm{diag}}(g) \le \frac{1}{2}Q_{\mathrm{diag}}(g)$,
+so the full pseudomoment matrix is strictly positive semidefinite! Clearing rational
+denominators yields an exact integer-scaled feasible witness $(D,\mu)$ with
+$c_{\mathrm{sharp}}(r) = \frac{3}{4} p_{\mathrm{sharp}}(r)$.
+
+\subsection{Main Theorems}
+
+\begin{theorem}[Unconditional All-Order Group Lasserre Barrier]\label{thm:group}
+For every $r \ge 1$, every odd prime $q \ge 3$, every $n \in \N$, and every injective list
+$V \subseteq \F_q^n$, there exists $(D,\mu)$ satisfying \texttt{FeasibleGroupLasserrePos}
+with exact linear objective
+\[
+  \sum_{v \in V} \mu(\{v\}) \;=\; D \cdot c_{\mathrm{sharp}}(r) \cdot |V|.
+\]
+\end{theorem}
+
+\begin{corollary}[Literal Erd\H{o}s \#142 Interval Hypergraph Barrier]\label{cor:interval}
+For every $r \ge 1$, $k \ge 3$, and $N \in \N$, choosing an odd prime $q > 2N$ (by Bertrand's
+postulate, formalized in \texttt{PrimeField.lean}) and embedding $v \mapsto v \bmod q \in \F_q$
+produces a witness $(D,\mu)$ satisfying \texttt{FeasibleLasserrePos} on $H_k(N)$ with
+$\sum_{v=0}^{N-1} \mu(\{v\}) = D \cdot c_{\mathrm{sharp}}(r) \cdot N$.
+\end{corollary}
+
+\begin{corollary}[Cap-Set Hypergraph Barrier]\label{cor:capset}
+For every $r \ge 1$ and every $n \in \N$, instantiating Theorem~\ref{thm:group} at $q=3$ and
+$V = \F_3^n$ gives an order-$r$ nonnegative Lasserre feasible witness $(D,\mu)$ on $\F_3^n$
+with objective $D \cdot c_{\mathrm{sharp}}(r) \cdot 3^n$.
+\end{corollary}
+
+\begin{theorem}[Localizing 3-AP Edge-Constraint Barrier]\label{thm:localizing}
+For every $r \ge 1$, $k \ge 3$, and $N \in \N$, applying Corollary~\ref{cor:interval} at lifted
+order $r+2$ produces a witness $(D,\mu)$ that is order-$r$ Lasserre feasible on $H_k(N)$,
+satisfies every localizing 3-AP edge PSD inequality
+\[
+  L\!\bigl((2 - X_a - X_b - X_c)\,g^2\bigr) \;\ge\; 0
+  \qquad (\forall\,0 \le a < b < c < N,\; a+c = 2b,\; \deg g \le r-1),
+\]
+and achieves linear objective $D \cdot c_{\mathrm{sharp}}(r+2) \cdot N$.
+\end{theorem}
+\begin{proof}[Proof idea]
+Because $X_a X_b X_c = 0$ identically under the order-$(r+2)$ pseudomoment functional
+$\mu$, the algebraic identity
+\begin{align*}
+  2 - X_a - X_b - X_c
+  &\;=\; (1 - X_a)(1 - X_b) + (1 - X_b)(1 - X_c) + (1 - X_c)(1 - X_a) \\
+  &\qquad - (1 - X_a)(1 - X_b)(1 - X_c) + X_a X_b X_c
+\end{align*}
+reduces modulo $\{X_v^2 = X_v, X_a X_b X_c = 0\}$ to nonnegative Boolean squares
+evaluated on the lifted degree-$(r+2)$ pseudomoment functional (\nolinkurl{FourierBarrier.lean}).
+\end{proof}
+
+\begin{theorem}[Kernel-Certified Sharpened Constants]\label{thm:constants}
+For every $r \ge 1$, $c_{\mathrm{sharp}}(r) > 0$. Moreover,
+\[
+  c_{\mathrm{sharp}}(1) = \frac{9}{64}, \qquad
+  c_{\mathrm{sharp}}(2) > 10^{-26} > 10^{36}\,c_{\mathrm{base}}(2), \qquad
+  c_{\mathrm{sharp}}(3) > 10^{-48} > 10^{61}\,c_{\mathrm{base}}(3).
+\]
+\end{theorem}
+
+\section{Quantitative Benchmark Comparison}
+
+Table~\ref{tab:comparison} compares the baseline constants from \texttt{FourierLasserre.tex}
+against our sharpened constants computed in exact rational arithmetic via
+\texttt{verify\_all\_order\_lasserre.py} (zero floating-point operations). At $r=3$, the
+projected-subspace pool drops $A_3$ from $3.58 \times 10^{16}$ to $27{,}440$ ($P_3=12, S_3=80$),
+while Whitney rank-$(2r-1)$ truncation drops $U_3$ from $1.04 \times 10^{14}$ to $3{,}505{,}050$
+($B_3 = 54$), yielding a total gain exceeding $10^{61.47}\times$. In addition, an independent
+fraction-free exact-rational $LDL^\top$ factorization on $\F_3^2$ at order $r=2$ confirms
+strict positive definiteness of all 46 active rows (rank $46/46$) with exact objective $27/64$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact-rational comparison of baseline vs.\ sharpened order-$r$ Lasserre density constants
+  $c(r)$ for $r=1,\dots,5$. All inequalities for $r=1,2,3$ are additionally certified inside the
+  Lean 4.35.0 kernel.}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Order $r$ & Baseline $\log_{10} c_{\mathrm{base}}(r)$ & Sharpened $\log_{10} c_{\mathrm{sharp}}(r)$ & Gain (orders of mag.) \\
+\midrule
+1 & $-21.96$  & $-0.85$  & $+21.11$  \\
+2 & $-61.38$  & $-25.28$ & $+36.11$  \\
+3 & $-108.60$ & $-47.13$ & $+61.47$  \\
+4 & $-160.83$ & $-72.09$ & $+88.74$  \\
+5 & $-216.81$ & $-98.46$ & $+118.35$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Zero-Mathlib Lean 4.35.0 Formalization and Six-Kernel Audit}
+
+To eliminate dependency churn and maximize long-term archival auditability, the entire
+formalization is written in pure Lean 4.35.0 (\texttt{leanprover/lean4:v4.35.0}) using
+\textbf{zero Mathlib imports}, organized into 15 modular files:
+\nolinkurl{RealTrig}, \nolinkurl{TrigRoot}, \nolinkurl{PrimRoot}, \nolinkurl{PrimeField},
+\nolinkurl{FrequencyDomination}, \nolinkurl{LasserreModel}, \nolinkurl{LagrangeOverlap},
+\nolinkurl{FourierExtraction}, \nolinkurl{CrossingNBC}, \nolinkurl{FourierBarrier}, plus the root
+aggregator \nolinkurl{AllOrderLasserre.lean} and the Palomar verification harness
+(\nolinkurl{Challenge.lean}, \nolinkurl{Solution.lean}, \nolinkurl{AdversarialTests.lean},
+\nolinkurl{VerifyAxioms.lean}).
+
+Static hygiene scanning confirms zero occurrences of \texttt{sorry}, \texttt{admit},
+\texttt{axiom}, \texttt{native\_decide}, \texttt{decide +native}, \texttt{bv\_decide},
+\texttt{partial}, \texttt{unsafe}, \texttt{implemented\_by}, or \texttt{extern} across all
+15 files. Every audited declaration (16 total) depends strictly on the standard Lean axioms
+\texttt{[propext, Classical.choice, Quot.sound]} (with \texttt{adv\_semantics\_hasKAP}
+depending on zero axioms). Six independent Lean 4.35.0 kernels and two live negative tamper
+tests all passed (Table~\ref{tab:kernels}).
+
+\begin{table}[htbp]
+\centering
+\caption{Six-kernel audit and verification boundary for the all-order Lasserre formalization
+  (\nolinkurl{01_Unconditional_AllOrder_Lasserre_Lean4}).}
+\label{tab:kernels}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Verification Layer & Tool / Check & Time (s) & Outcome / Evidence \\
+\midrule
+Static Hygiene & Forbidden-token AST/regex scan & $<0.1$ & PASS (15 files, 0 findings) \\
+Kernel 1 & \texttt{lean -DwarningAsError=true} & 0.73 & PASS (16 decls, std axioms only) \\
+Kernel 2 & \texttt{leanchecker} (Chall./Sol./Adv.) & 3.80 & PASS (0.94 / 1.09 / 1.77 s) \\
+Kernel 3 & \texttt{leanchecker-paranoid} (all 3) & 3.43 & PASS (1.20 / 1.14 / 1.09 s) \\
+Kernel 4 & \texttt{con-leche --verified} (74.3 MB) & 3.07 & PASS (7,324 decls accepted) \\
+Kernel 5 & \texttt{con-ron --verified} (74.3 MB) & 2.46 & PASS (7,324 decls accepted) \\
+Kernel 6 & \texttt{nanoda\_bin} (strict axioms) & 10.31 & PASS (7,738 decls, 0 errors) \\
+Tamper Test 1 & False theorem injected to \texttt{lean} & 1.38 & PASS\_REJECTED (exit 1) \\
+Tamper Test 2 & Custom axiom injected to \texttt{nanoda\_bin} & 0.02 & PASS\_REJECTED (exit 1) \\
+Exact Oracle & \texttt{verify\_all\_order\_lasserre.py} & $<0.5$ & PASS (rank 46/46 $LDL^\top$, $r=1..5$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Limitations, Open Boundaries, and AI-Assistance Disclosure}
+
+\begin{itemize}
+  \item \textbf{Erd\H{o}s Problem \#142 remains open.} Our theorems establish an unconditional
+    lower barrier on fixed-degree Lasserre / SoS relaxations; they do not determine the true
+    asymptotics of $r_k(N)$ and do not rule out super-constant SoS degrees $r = r(N) \to \infty$
+    (such as polynomial-method or higher-order Fourier techniques that operate outside bounded
+    Lasserre degree).
+  \item \textbf{Constant optimality.} Although $c_{\mathrm{sharp}}(r)$ improves prior
+    all-order bounds by tens to hundreds of orders of magnitude, it is still exponentially small
+    in $r$ for $r \ge 2$ and does not attempt to match the sharp finite-$r$ SDP optimum.
+  \item \textbf{AI-assistance disclosure.} Large language model and agentic coding tools assisted
+    with Lean 4 proof engineering, refactoring, verification script authoring, and LaTeX
+    typesetting under the author's direction. No theorem claim rests on unverified LLM output:
+    all formal proofs are independently typechecked by six distinct Lean 4.35.0 kernels and
+    cross-checked by exact rational arithmetic.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical
+  progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), 331--332.
+
+\bibitem{EllenbergGijswijt2017}
+J.~S. Ellenberg and D.~Gijswijt, \emph{On large subsets of $\mathbb{F}_q^n$ with no
+  three-term arithmetic progression}, Ann. of Math. (2) \textbf{185} (2017), 339--343.
+
+\bibitem{ErdosProblems142}
+T.~F. Bloom, \emph{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems database,
+  \url{https://www.erdosproblems.com/142}.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for 3-progressions}, Proc. 64th IEEE FOCS (2023),
+  933--973; arXiv:\nolinkurl{2302.05537}.
+
+\bibitem{Lasserre2001}
+J.~B. Lasserre, \emph{Global optimization with polynomials and the problem of moments},
+  SIAM J. Optim. \textbf{11} (2001), 796--817.
+
+\bibitem{Parrilo2003}
+P.~A. Parrilo, \emph{Semidefinite programming relaxations for semialgebraic problems},
+  Math. Program. \textbf{96} (2003), 293--320.
+
+\bibitem{Roth1953}
+K.~F. Roth, \emph{On certain sets of integers}, J. London Math. Soc. \textbf{28} (1953),
+  104--109.
+
+\bibitem{Szemeredi1975}
+E.~Szemer\'edi, \emph{On sets of integers containing no $k$ elements in arithmetic
+  progression}, Acta Arith. \textbf{27} (1975), 199--245.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,6 @@
+---
+description: Canonical Build Standard and Lean 4 verification rules
+alwaysApply: true
+---
+
+Follow all rules in `AGENTS.md` at the repository root.
