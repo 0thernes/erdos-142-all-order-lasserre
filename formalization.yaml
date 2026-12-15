@@ -1,109 +1,128 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# SPDX-License-Identifier: Apache-2.0
-version: "v0.4"
-release_version: "1.0.0"
-
+version: v0.4
+release_version: 1.0.0
 project:
-  name: "Unconditional All-Order Lasserre / Sum-of-Squares Linear Barrier for Erdos Problem #142 and Cap Sets"
-  description: >-
-    Zero-Mathlib Lean 4.35.0 six-kernel verified proof of the unconditional all-order Lasserre/SoS linear barrier on F_q^n, H_k(N), cap sets F_3^n, and localizing 3-AP edge inequalities with >10^61x sharpened constants at r=3.
+  name: 'Unconditional All-Order Lasserre / Sum-of-Squares Linear Barrier for Erdos
+    Problem #142 and Cap Sets'
+  description: Zero-Mathlib Lean 4.35.0 six-kernel verified proof of the unconditional
+    all-order Lasserre/SoS linear barrier on F_q^n, H_k(N), cap sets F_3^n, and localizing
+    3-AP edge inequalities with >10^61x sharpened constants at r=3.
   authors:
-    - name: "Alexander Stephen Donahue"
-      github: "0thernes"
+  - name: Alexander Stephen Donahue
+    github: 0thernes
   responsible_maintainers:
-    - name: "Alexander Stephen Donahue"
-      github: "0thernes"
-  license: "Apache-2.0"
-  orcid: "0009-0006-8168-9648"
-
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
 classification:
   arxiv:
-    - "math.CO"
-    - "math.NT"
-    - "math.OC"
-    - "cs.LO"
+  - math.CO
+  - math.NT
+  - math.OC
+  - cs.LO
   msc2020:
-    - "11B25"
-    - "90C22"
-    - "05D10"
-    - "68V15"
-    - "68Q17"
-
+  - 11B25
+  - 90C22
+  - 05D10
+  - 68V15
+  - 68Q17
 sources:
-  - title: "Erdos Problem #142 (Asymptotics for progression-free sets r_k(N))"
-    authors:
-      - "Paul Erdos"
-      - "Thomas F. Bloom"
-    id: "https://www.erdosproblems.com/142"
-    type: "web"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: >-
-      Proves an unconditional fixed-degree Lasserre/SoS lower barrier on the k-AP-free independent-set polytope; Erdos Problem #142 remains open.
-  - title: "Unconditional All-Order Lasserre / Sum-of-Squares Linear Barrier for Erdos Problem #142 and Cap Sets"
-    authors:
-      - name: "Alexander Stephen Donahue"
-        github: "0thernes"
-    id: "https://doi.org/10.5281/zenodo.25226665"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Original zero-Mathlib Lean 4.35.0 proof and projected-subspace / rank-(2r-1) Whitney NBC sharpening (>10^36x at r=2, >10^61x at r=3).
-
+- title: 'Erdos Problem #142 (Asymptotics for progression-free sets r_k(N))'
+  authors:
+  - Paul Erdos
+  - Thomas F. Bloom
+  id: https://www.erdosproblems.com/142
+  type: web
+  relationship: background
+  author_endorsement: not-contacted
+  note: 'Proves an unconditional fixed-degree Lasserre/SoS lower barrier on the k-AP-free
+    independent-set polytope; Erdos Problem #142 remains open.'
+- title: 'Unconditional All-Order Lasserre / Sum-of-Squares Linear Barrier for Erdos
+    Problem #142 and Cap Sets'
+  authors:
+  - Alexander Stephen Donahue
+  id: https://doi.org/10.5281/zenodo.25226665
+  type: original-proof
+  relationship: other
+  note: Original zero-Mathlib Lean 4.35.0 proof and projected-subspace / rank-(2r-1)
+    Whitney NBC sharpening (>10^36x at r=2, >10^61x at r=3).
 status:
-  scope: >-
-    Zero-Mathlib Lean 4.35.0 six-kernel verified proof of the unconditional all-order Lasserre/SoS linear barrier on F_q^n, H_k(N), cap sets F_3^n, and localizing 3-AP edge inequalities with >10^61x sharpened constants at r=3. All Lean proofs build cleanly on Lean 4.35.0 with zero Mathlib, zero sorry, zero admit, zero native_decide, and zero custom axioms, audited across six independent Lean 4.35.0 kernels plus two live negative tamper tests. Erdos Problem #142 remains open.
+  scope: 'Zero-Mathlib Lean 4.35.0 six-kernel verified proof of the unconditional
+    all-order Lasserre/SoS linear barrier on F_q^n, H_k(N), cap sets F_3^n, and localizing
+    3-AP edge inequalities with >10^61x sharpened constants at r=3. All Lean proofs
+    build cleanly on Lean 4.35.0 with zero Mathlib, zero sorry, zero admit, zero native_decide,
+    and zero custom axioms, audited across six independent Lean 4.35.0 kernels plus
+    two live negative tamper tests. Erdos Problem #142 remains open.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+  - propext
+  - Classical.choice
+  - Quot.sound
   main_results:
-    - declaration: "AllOrderLasserre.Palomar.group_all_order"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "AllOrderLasserre.Palomar.interval_all_order"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "AllOrderLasserre.Palomar.capset_all_order"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "AllOrderLasserre.Palomar.localizing_all_order"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "AllOrderLasserre.Palomar.sharpened_constants"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-
+  - declaration: AllOrderLasserre.Palomar.group_all_order
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AllOrderLasserre.Palomar.interval_all_order
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AllOrderLasserre.Palomar.capset_all_order
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AllOrderLasserre.Palomar.localizing_all_order
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: AllOrderLasserre.Palomar.sharpened_constants
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
 fidelity:
-  divergences: >-
-    Formalizes the complete unconditional order-r Lasserre/SoS linear barrier for all r >= 1, odd primes q >= 3, k >= 3, and N over exact integer-scaled rational pseudomoments (zero Mathlib). Does not claim a solution to open Erdos Problem #142 or rule out super-constant SoS degrees r = r(N) -> infinity.
-
+  divergences: 'Formalizes the complete unconditional order-r Lasserre/SoS linear
+    barrier for all r >= 1, odd primes q >= 3, k >= 3, and N over exact integer-scaled
+    rational pseudomoments (zero Mathlib). Does not claim a solution to open Erdos
+    Problem #142 or rule out super-constant SoS degrees r = r(N) -> infinity.'
 automation:
   methods:
-    - method: "manual"
-      prompting_notes: "Alexander Stephen Donahue directed theorem formulation, mathematical strategy, verification criteria, and acceptance auditing."
-    - method: "agent"
-      models:
-        - "Gemini"
-      framework: "Antigravity"
-      tool_setup: "Core Lean 4.35.0 (zero Mathlib, autoImplicit = false), leanchecker, leanchecker-paranoid, leanexport, con-leche --verified, con-ron --verified, nanoda_bin, and zero-float Python fractions.Fraction verifiers."
-      prompting_notes: "Assisted with zero-Mathlib Lean 4.35.0 proof engineering, exact rational verifier authoring, and AMS-LaTeX typesetting under human supervision."
-
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed theorem formulation, mathematical
+      strategy, verification criteria, and acceptance auditing.
+  - method: agent
+    models:
+    - Gemini
+    framework: Antigravity
+    tool_setup: Core Lean 4.35.0 (zero Mathlib, autoImplicit = false), leanchecker,
+      leanchecker-paranoid, leanexport, con-leche --verified, con-ron --verified,
+      nanoda_bin, and zero-float Python fractions.Fraction verifiers.
+    prompting_notes: Assisted with zero-Mathlib Lean 4.35.0 proof engineering, exact
+      rational verifier authoring, and AMS-LaTeX typesetting under human supervision.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Alexander Stephen Donahue"
-  notes: >-
-    Not externally peer reviewed. Machine-checked across six independent Lean 4.35.0 kernels with live negative tamper tests and independent zero-float exact rational Python verification.
+  - Alexander Stephen Donahue
+  notes: Not externally peer reviewed. Machine-checked across six independent Lean
+    4.35.0 kernels with live negative tamper tests and independent zero-float exact
+    rational Python verification.
